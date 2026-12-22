@@ -187,9 +187,9 @@
         "limit"
       ],
       "images": [
-        "assets/products/transfarenceModule/mainT.png",
-        "assets/products/transfarenceModule/main.webp",
-        "assets/products/transfarenceModule/secondary.webp"
+        "assets/products/transferenceModule/mainT.png",
+        "assets/products/transferenceModule/main.webp",
+        "assets/products/transferenceModule/secondary.webp"
       ],
       "createdAt": "2025-07-04T10:46:14.774Z",
       "updatedAt": "2025-07-07T13:14:55.684Z",
