@@ -15,7 +15,7 @@ Except the following regions:
     1) View products
     2) Add products to cart
     3) Purchase products
-    4) Track purchases and view old purchases
+    4) Track and view old purchases
 - An (admin) user can
     1) Add, remove, delete products
     2) Add, remove, delete categories
@@ -36,20 +36,17 @@ Except the following regions:
 - CSS
 - JavaScript
 - JSON-Server
-- Serve
-- Concurrently
-
-## Installation:
-1) ```npm install```
-2) ```npm run dev``` will start the server and the client
-3)  PROD: ```still needs to be done```
+- Render
 
 
+## Usage:
+- Prod: https://wall-market-online.onrender.com/
+- Dev: 
+    1) `npm install` (to install dependencies)
+    2) `npm run dev` (to start the development server)
+    3) `http://localhost:3000/` (to view the app in your browser)
 
-TODO:
-- Sound effects
-- Keyboard navigation
-- Custom mouse
-- Styles correction
-- Better products setup
-- GIF based profiles
+- Admin login:
+    1) Username: `jenova@ff7.com`
+    2) Password: `CETRAA`
+

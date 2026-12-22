@@ -1,4 +1,4 @@
-const ADMIN_API_BASE_URL = 'http://localhost:3000';
+const ADMIN_API_BASE_URL = '/api';
 
 let currentEditingProduct = null;
 let currentEditingCategory = null;
@@ -43,9 +43,6 @@ function switchTab(tabId) {
 }
 
 function setupModalHandlers() {
-    
-    const productModal = document.getElementById('product-modal');
-    const categoryModal = document.getElementById('category-modal');
     
     
     document.getElementById('add-product-btn').addEventListener('click', () => {

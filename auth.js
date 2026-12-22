@@ -1,9 +1,8 @@
 
-const AUTH_API_BASE_URL = 'http://localhost:3000';
+const AUTH_API_BASE_URL = '/api';
 
 
 window.currentUser = null;
-let currentUser = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     
@@ -23,8 +22,9 @@ function initializeAuth() {
     
     const storedUser = localStorage.getItem('wallMarketUser');
     if (storedUser) {
-        currentUser = JSON.parse(storedUser);
-        window.currentUser = currentUser;
+        window.currentUser = JSON.parse(storedUser);
+    } else {
+        window.currentUser = null;
     }
 }
 
@@ -122,13 +122,12 @@ async function handleLogin(e) {
             const role = await roleResponse.json();
             
             
-            currentUser = {
+            window.currentUser = {
                 ...user,
                 role: role
             };
-            window.currentUser = currentUser;
-            
-            localStorage.setItem('wallMarketUser', JSON.stringify(currentUser));
+
+            localStorage.setItem('wallMarketUser', JSON.stringify(window.currentUser));
             
             showAuthMessage('Access granted! Welcome to Wall Market...', 'success');
             
@@ -229,7 +228,6 @@ async function handleRegister(e) {
 }
 
 function handleLogout() {
-    currentUser = null;
     window.currentUser = null;
     localStorage.removeItem('wallMarketUser');
     
@@ -287,17 +285,17 @@ function updateNavigation() {
     const existingAuthLinks = nav.querySelectorAll('.auth-link');
     existingAuthLinks.forEach(link => link.remove());
     
-    if (currentUser) {
+    if (window.currentUser) {
         
         const profileLink = document.createElement('a');
         profileLink.href = '#';
         profileLink.id = 'profile-link';
         profileLink.className = 'auth-link';
-        profileLink.textContent = `Welcome, ${currentUser.displayName}`;
+        profileLink.textContent = `Welcome, ${window.currentUser.displayName}`;
         nav.appendChild(profileLink);
         
         
-        if (currentUser.role && currentUser.role.name === 'Admin') {
+        if (window.currentUser.role && window.currentUser.role.name === 'Admin') {
             const adminLink = document.createElement('a');
             adminLink.href = '#';
             adminLink.id = 'admin-link';
@@ -326,7 +324,7 @@ function checkUserSession() {
     }
     
     
-    if (window.location.pathname.includes('admin.html') && (!currentUser || currentUser.role.name !== 'Admin')) {
+    if (window.location.pathname.includes('admin.html') && (!window.currentUser || window.currentUser.role.name !== 'Admin')) {
         alert('Access denied. Admin privileges required.');
         window.location.href = getPagePath('login.html');
     }
@@ -334,38 +332,102 @@ function checkUserSession() {
 
 async function loadUserProfile() {
     const profileContent = document.getElementById('profile-content');
-    if (!profileContent || !currentUser) return;
+    if (!profileContent || !window.currentUser) return;
     
     try {
         
-        const profileResponse = await fetch(`${AUTH_API_BASE_URL}/userProfiles?userId=${currentUser.id}`);
+        const profileResponse = await fetch(`${AUTH_API_BASE_URL}/userProfiles?userId=${window.currentUser.id}`);
         const profiles = await profileResponse.json();
         const profile = profiles[0];
+        
+        
+        const ordersResponse = await fetch(`${AUTH_API_BASE_URL}/orders?userId=${window.currentUser.id}`);
+        const orders = await ordersResponse.json();
+        const sortedOrders = orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        
+        
+        const statusesResponse = await fetch(`${AUTH_API_BASE_URL}/statuses`);
+        const statuses = await statusesResponse.json();
+        const statusMap = {};
+        statuses.forEach(status => {
+            statusMap[status.id] = status.name;
+        });
+        
+        
+        const productsResponse = await fetch(`${AUTH_API_BASE_URL}/products`);
+        const products = await productsResponse.json();
+        const productMap = {};
+        products.forEach(product => {
+            productMap[product.id] = product;
+        });
+        
+        let ordersHtml = '';
+        if (sortedOrders.length > 0) {
+            ordersHtml = `
+                <div class="profile-orders">
+                    <h4>Order History</h4>
+                    <div class="orders-list">
+                        ${sortedOrders.map(order => {
+                            const statusName = statusMap[order.statusId] || 'Unknown';
+                            const orderDate = new Date(order.createdAt).toLocaleDateString();
+                            
+                            const itemsHtml = order.items.map(item => {
+                                const product = productMap[item.productId];
+                                const productName = product ? product.name : 'Unknown Product';
+                                return `
+                                    <div class="order-item">
+                                        <span class="item-name">${productName}</span>
+                                        <span class="item-quantity">x${item.quantity}</span>
+                                        <span class="item-price">${item.subtotal} ${order.currency}</span>
+                                    </div>
+                                `;
+                            }).join('');
+                            
+                            return `
+                                <div class="order-card ff7-window">
+                                    <div class="order-header">
+                                        <div class="order-number">Order #${order.orderNumber}</div>
+                                        <div class="order-status status-${statusName.toLowerCase()}">${statusName}</div>
+                                    </div>
+                                    <div class="order-date">${orderDate}</div>
+                                    <div class="order-items">
+                                        ${itemsHtml}
+                                    </div>
+                                    <div class="order-total">
+                                        <strong>Total: ${order.total} ${order.currency}</strong>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        } else {
+            ordersHtml = `
+                <div class="profile-orders">
+                    <h4>Order History</h4>
+                    <p class="no-orders">No orders found. Start shopping to see your order history!</p>
+                </div>
+            `;
+        }
         
         profileContent.innerHTML = `
             <div class="profile-info">
                 <h3>Account Information</h3>
                 <div class="profile-field">
-                    <strong>Display Name:</strong> ${currentUser.displayName}
+                    <strong>Display Name:</strong> ${window.currentUser.displayName}
                 </div>
                 <div class="profile-field">
-                    <strong>Email:</strong> ${currentUser.email}
+                    <strong>Email:</strong> ${window.currentUser.email}
                 </div>
                 <div class="profile-field">
-                    <strong>Role:</strong> ${currentUser.role ? currentUser.role.name : 'User'}
+                    <strong>Role:</strong> ${window.currentUser.role ? window.currentUser.role.name : 'User'}
                 </div>
                 <div class="profile-field">
-                    <strong>Member Since:</strong> ${new Date(currentUser.createdAt).toLocaleDateString()}
+                    <strong>Member Since:</strong> ${new Date(window.currentUser.createdAt).toLocaleDateString()}
                 </div>
-                ${profile ? `
-                    <div class="profile-field">
-                        <strong>Phone:</strong> ${profile.phone || 'Not provided'}
-                    </div>
-                    <div class="profile-field">
-                        <strong>Date of Birth:</strong> ${profile.dateOfBirth ? new Date(profile.dateOfBirth).toLocaleDateString() : 'Not provided'}
-                    </div>
-                ` : ''}
             </div>
+            ${ordersHtml}
         `;
     } catch (error) {
         console.error('Error loading profile:', error);
@@ -375,15 +437,15 @@ async function loadUserProfile() {
 
 
 function isLoggedIn() {
-    return currentUser !== null;
+    return window.currentUser !== null;
 }
 
 function isAdmin() {
-    return currentUser && currentUser.role && currentUser.role.name === 'Admin';
+    return window.currentUser && window.currentUser.role && window.currentUser.role.name === 'Admin';
 }
 
 function getCurrentUser() {
-    return currentUser;
+    return window.currentUser;
 }
 
 

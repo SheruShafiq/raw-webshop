@@ -63,6 +63,23 @@
       "createdAt": "2023-10-01T12:00:00Z",
       "updatedAt": "2025-07-03T08:00:00Z",
       "deletedAt": null
+    },
+    {
+      "displayName": "Sync Test User",
+      "email": "synctest@example.com",
+      "password": "testpass123",
+      "roleId": 1,
+      "id": "FF1xioO"
+    },
+    {
+      "id": "USER_1752221620805",
+      "displayName": "Tim ",
+      "email": "timvangemert@outlook.com",
+      "password": "123456",
+      "roleId": 1,
+      "createdAt": "2025-07-11T08:13:40.805Z",
+      "updatedAt": "2025-07-11T08:13:40.805Z",
+      "deletedAt": null
     }
   ],
   "userProfiles": [
@@ -130,10 +147,12 @@
         "materia"
       ],
       "images": [
-        "https://example.com/images/fire_materia.jpg"
+        "assets/products/fireMateria/main.png",
+        "assets/products/fireMateria/irl.jpg",
+        "assets/products/fireMateria/secondary.jpg"
       ],
       "createdAt": "2023-10-01T12:00:00Z",
-      "updatedAt": "2025-06-30T11:00:00Z",
+      "updatedAt": "2025-07-07T13:38:04.383Z",
       "deletedAt": null
     },
     {
@@ -148,10 +167,12 @@
         "healing"
       ],
       "images": [
-        "https://example.com/images/potion.jpg"
+        "assets/products/potion/maint.png",
+        "assets/products/potion/3D.png",
+        "assets/products/potion/main.avif"
       ],
       "createdAt": "2023-10-01T12:00:00Z",
-      "updatedAt": "2025-06-28T09:20:00Z",
+      "updatedAt": "2025-07-07T13:41:06.918Z",
       "deletedAt": null
     },
     {
@@ -166,10 +187,35 @@
         "limit"
       ],
       "images": [
-        "assets/products/transferenceModule/mainT.png"
+        "assets/products/transferenceModule/mainT.png",
+        "assets/products/transferenceModule/main.webp",
+        "assets/products/transferenceModule/secondary.webp"
       ],
       "createdAt": "2025-07-04T10:46:14.774Z",
-      "updatedAt": "2025-07-04T10:46:14.774Z",
+      "updatedAt": "2025-07-07T13:14:55.684Z",
+      "deletedAt": null
+    },
+    {
+      "id": "prod_shiva_materia",
+      "name": "Shiva Materia",
+      "description": "Fantasy VII that allows for summoned monsters to be used in equipment and battle for various effects. Summon Materia typically has high stat penalties for equipping them, which they make up for with strong attacks and the ability to use or protect against various status effects and elements. Summon Materia is the only type of Materia that can never be bought. Shiva is the only Summon Materia the player obtains through storyline.",
+      "categoryId": 2,
+      "price": 9000,
+      "tags": [
+        "summoning",
+        "shiva",
+        "cryo",
+        "ice",
+        "elemental"
+      ],
+      "images": [
+        "assets/products/shivaMateria/main.webp",
+        "assets/products/shivaMateria/secondary.png",
+        "assets/products/shivaMateria/og.webp",
+        "assets/products/shivaMateria/details.webp"
+      ],
+      "createdAt": "2025-07-09T17:10:08.277Z",
+      "updatedAt": "2025-07-09T17:14:21.092Z",
       "deletedAt": null
     }
   ],
@@ -205,21 +251,71 @@
       "expiresAt": "2025-07-10T09:00:00Z"
     },
     {
-      "id": "cart_FF7RMBUXXXX_1751890508209",
-      "userId": "FF7RMBUXXXX",
+      "id": "test_cart_456",
+      "expiresAt": "2025-07-14T16:43:33.615Z",
+      "createdAt": "2025-07-07T16:43:33.615Z",
+      "updatedAt": "2025-07-07T16:43:33.615Z",
+      "userId": "test_user_2",
+      "items": []
+    },
+    {
+      "id": "cart_USER_1751900579536_1751965647064",
+      "userId": "USER_1751900579536",
       "items": [
         {
-          "productId": "prod_fire_materia",
-          "quantity": 1
-        },
-        {
-          "productId": "prod_potion",
+          "productId": "prod_buster_sword",
           "quantity": 1
         }
       ],
-      "createdAt": "2025-07-07T12:15:08.209Z",
-      "updatedAt": "2025-07-07T12:33:17.155Z",
-      "expiresAt": "2025-07-14T12:15:08.209Z"
+      "createdAt": "2025-07-08T09:07:27.064Z",
+      "updatedAt": "2025-07-08T09:07:27.064Z",
+      "expiresAt": "2025-07-15T09:07:27.064Z"
+    },
+    {
+      "id": "cart_FF7RMBUXXXX_1752080558346",
+      "userId": "FF7RMBUXXXX",
+      "items": [
+        {
+          "productId": "prod_buster_sword",
+          "quantity": 3
+        },
+        {
+          "productId": "prod_transference_mdl",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2025-07-09T17:02:38.346Z",
+      "updatedAt": "2025-07-09T19:12:15.513Z",
+      "expiresAt": "2025-07-16T17:02:38.347Z"
+    },
+    {
+      "id": "cart_USER_1752221620805_1752221641521",
+      "userId": "USER_1752221620805",
+      "items": [
+        {
+          "productId": "prod_buster_sword",
+          "quantity": 1
+        },
+        {
+          "productId": "prod_fire_materia",
+          "quantity": 4
+        },
+        {
+          "productId": "prod_potion",
+          "quantity": 2
+        },
+        {
+          "productId": "prod_transference_mdl",
+          "quantity": 1
+        },
+        {
+          "productId": "prod_shiva_materia",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2025-07-11T08:14:01.521Z",
+      "updatedAt": "2025-07-11T08:14:30.828Z",
+      "expiresAt": "2025-07-18T08:14:01.521Z"
     }
   ],
   "orders": [
@@ -337,6 +433,138 @@
       ],
       "createdAt": "2025-07-07T11:49:36.109Z",
       "updatedAt": "2025-07-07T11:49:36.109Z"
+    },
+    {
+      "id": "ord_1751895055352",
+      "orderNumber": "2025-055352",
+      "userId": "USER_1751626469048",
+      "statusId": 1,
+      "currency": "EUR",
+      "total": 2000,
+      "items": [
+        {
+          "productId": "prod_buster_sword",
+          "unitPrice": 2000,
+          "quantity": 1,
+          "subtotal": 2000
+        }
+      ],
+      "createdAt": "2025-07-07T13:30:55.352Z",
+      "updatedAt": "2025-07-07T13:30:55.352Z"
+    },
+    {
+      "id": "ord_1751899489939",
+      "orderNumber": "2025-489939",
+      "userId": "FF7RMBUXXXX",
+      "statusId": 1,
+      "currency": "EUR",
+      "total": 650,
+      "items": [
+        {
+          "productId": "prod_fire_materia",
+          "unitPrice": 500,
+          "quantity": 1,
+          "subtotal": 500
+        },
+        {
+          "productId": "prod_potion",
+          "unitPrice": 150,
+          "quantity": 1,
+          "subtotal": 150
+        }
+      ],
+      "createdAt": "2025-07-07T14:44:49.939Z",
+      "updatedAt": "2025-07-07T14:44:49.939Z"
+    },
+    {
+      "id": "ord_1751899622073",
+      "orderNumber": "2025-622073",
+      "userId": "FF7RMBUXXXX",
+      "statusId": 1,
+      "currency": "EUR",
+      "total": 2500,
+      "items": [
+        {
+          "productId": "prod_fire_materia",
+          "unitPrice": 500,
+          "quantity": 1,
+          "subtotal": 500
+        },
+        {
+          "productId": "prod_buster_sword",
+          "unitPrice": 2000,
+          "quantity": 1,
+          "subtotal": 2000
+        }
+      ],
+      "createdAt": "2025-07-07T14:47:02.073Z",
+      "updatedAt": "2025-07-07T14:47:02.073Z"
+    },
+    {
+      "id": "ord_1751899932815",
+      "orderNumber": "2025-932815",
+      "userId": "FF7RMBUXXXX",
+      "statusId": 1,
+      "currency": "EUR",
+      "total": 4000,
+      "items": [
+        {
+          "productId": "prod_buster_sword",
+          "unitPrice": 2000,
+          "quantity": 2,
+          "subtotal": 4000
+        }
+      ],
+      "createdAt": "2025-07-07T14:52:12.815Z",
+      "updatedAt": "2025-07-07T14:52:12.815Z"
+    },
+    {
+      "id": "ord_1751899987698",
+      "orderNumber": "2025-987698",
+      "userId": "FF7RMBUXXXX",
+      "statusId": 1,
+      "currency": "EUR",
+      "total": 650,
+      "items": [
+        {
+          "productId": "prod_fire_materia",
+          "unitPrice": 500,
+          "quantity": 1,
+          "subtotal": 500
+        },
+        {
+          "productId": "prod_potion",
+          "unitPrice": 150,
+          "quantity": 1,
+          "subtotal": 150
+        }
+      ],
+      "createdAt": "2025-07-07T14:53:07.698Z",
+      "updatedAt": "2025-07-07T14:53:07.698Z"
+    },
+    {
+      "id": "ord_1751900561214",
+      "orderNumber": "2025-561214",
+      "userId": "FF7RMBUXXXX",
+      "statusId": 1,
+      "currency": "EUR",
+      "total": 2150,
+      "items": [
+        {
+          "productId": "prod_buster_sword",
+          "unitPrice": 2000,
+          "quantity": 1,
+          "subtotal": 2000
+        },
+        {
+          "productId": "prod_potion",
+          "unitPrice": 150,
+          "quantity": 1,
+          "subtotal": 150
+        }
+      ],
+      "createdAt": "2025-07-07T15:02:41.214Z",
+      "updatedAt": "2025-07-07T15:02:41.214Z"
     }
   ]
 }
